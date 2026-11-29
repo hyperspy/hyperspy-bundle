@@ -618,9 +618,15 @@ jobs:
           # https://github.com/atomap-dev/atomap/pull/2
           pytest --pyargs atomap -k "not test_gui_function_qt"
 
+      - name: Set up software rendering
+        id: setup_software_rendering
+        if: always()
+        uses: pyvista/setup-headless-display-action@v5
+        with:
+          install-mesa3d-offscreen: true
+
       - name: Run test kikuchipy
-        # The portable test suite crashes with a Windows access violation.
-        if: ${{ false }}
+        if: ${{ always() && steps.setup_software_rendering.outcome == 'success' }}
         run: |
           call "${{ env.WP_DIR_NAME }}\scripts\env.bat"
           pytest --pyargs kikuchipy
