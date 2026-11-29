@@ -23,7 +23,7 @@ Use concise imperative subjects, such as `Update HyperSpy ecosystem packages`. E
 
 <!-- MANUAL: Any manually added notes below this line are preserved on regeneration -->
 
-The shared hook and compliance workflow use `main`. Install the hooks with `pre-commit install --install-hooks`. Pre-commit caches this moving ref; see the [shared setup guide](https://github.com/hyperspy/.github#1-add-the-pre-commit-hooks) to refresh it. Without a PR template, disclose AI assistance in the PR description.
+The shared hook, compliance workflow and policy updater use `main`. Install the hooks with `pre-commit install --install-hooks`. Pre-commit caches this moving ref; see the [shared setup guide](https://github.com/hyperspy/.github#1-add-the-pre-commit-hooks) to refresh it. Without a PR template, disclose AI assistance in the PR description.
 
 <!-- hyperspy-ai-policy:begin -->
 ## HyperSpy AI policy (ecosystem contract)
