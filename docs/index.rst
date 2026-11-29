@@ -62,7 +62,9 @@ Difference with Anaconda/Miniconda
   avoid incompatibilities between the anaconda *defaults* and *conda-forge* channels.
 * Includes the `mamba <https://mamba.readthedocs.io>`__ package manager, as faster alternative to `conda <https://docs.conda.io/projects/conda>`__.
 * A configuration file ``.condarc`` is added in the root folder of the installation to save
-  the channel's settings and pin the `blas` implementation.
+  the channel's settings and pin the `blas` implementation. The Windows OpenBLAS variant
+  also temporarily pins ``libopenblas`` to 0.3.33 to avoid a
+  `crash on some AMD processors <https://github.com/conda-forge/openblas-feedstock/issues/196>`_.
 * Adds context menu entries (right-click shortcut) to start the *Jupyter Notebook*, *Jupyter Lab* or *Juypter QtConsole*.
   See `start_jupyter_cm <https://github.com/hyperspy/start_jupyter_cm>`_ for details.
 * Removes context menu entries when uninstalling on Windows only. For Linux and MaxOSX, no uninstall is provided and

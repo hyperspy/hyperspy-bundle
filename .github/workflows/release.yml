@@ -333,6 +333,7 @@ jobs:
         run: |
           conda activate "${{ env.install_dir }}"
           # This test loads a pickled legacy component rejected by HyperSpy 2.6.
+          # Re-enable after the fix is released: https://github.com/hyperspy/rosettasciio/pull/579
           pytest --pyargs rsciio --reruns 3 -n 1 -k "not test_load_missing_extension"
 
       - name: Test hyperspy
@@ -567,6 +568,7 @@ jobs:
           # pyusid doesn't support numpy 2
           # test_lazy_loading_linescan: OSError [Errno 22] Invalid argument on windows - reason unknown why it fails on the portable distribution
           # This test loads a pickled legacy component rejected by HyperSpy 2.6.
+          # Re-enable after the fix is released: https://github.com/hyperspy/rosettasciio/pull/579
           pytest --pyargs rsciio --reruns 3 -n 2 -k "not test_usid.py and not test_lazy_loading_linescan and not test_load_missing_extension"
 
       - name: Run test hyperspy_gui_ipywidgets
@@ -618,9 +620,15 @@ jobs:
           # https://github.com/atomap-dev/atomap/pull/2
           pytest --pyargs atomap -k "not test_gui_function_qt"
 
+      - name: Set up software rendering
+        id: setup_software_rendering
+        if: always()
+        uses: pyvista/setup-headless-display-action@v5
+        with:
+          install-mesa3d-offscreen: true
+
       - name: Run test kikuchipy
-        # The portable test suite crashes with a Windows access violation.
-        if: ${{ false }}
+        if: ${{ always() && steps.setup_software_rendering.outcome == 'success' }}
         run: |
           call "${{ env.WP_DIR_NAME }}\scripts\env.bat"
           pytest --pyargs kikuchipy
