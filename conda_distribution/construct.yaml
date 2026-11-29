@@ -10,6 +10,13 @@ condarc:
     - nodefaults
   pinned_packages:
     - libblas=*=*{{ blas_impl }}
+{% if blas_impl == "openblas" %}
+    # OpenBLAS 0.3.34 can crash on Windows AMD Zen 4/5 systems.
+    # Remove this pin after conda-forge includes the upstream fix.
+    # https://github.com/conda-forge/openblas-feedstock/issues/196
+    # https://github.com/OpenMathLib/OpenBLAS/pull/6014
+    - libopenblas=0.3.33                   # [win64]
+{% endif %}
   solver: libmamba
 
 channels:
@@ -44,6 +51,10 @@ specs:
   # https://github.com/conda-forge/qt-main-feedstock/pull/380
   - kikuchipy-base >=0.14.2
   - libblas=*=*{{ blas_impl }}
+{% if blas_impl == "openblas" %}
+  # Match the Windows OpenBLAS pin in the installed conda configuration.
+  - libopenblas=0.3.33                     # [win64]
+{% endif %}
   - lumispy >=0.3.0
   - mamba >=2.10.0
   - mamba_gator
